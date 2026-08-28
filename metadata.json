@@ -1,0 +1,6 @@
+{
+  "name": "Voya",
+  "description": "Intelligent Travel Operating System & Trip Planner",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
