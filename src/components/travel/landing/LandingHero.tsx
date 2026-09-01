@@ -1,7 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { Hero3DScene } from './hero/Hero3DScene';
 import { FloatingTravelElements } from './hero/FloatingTravelElements';
-import { HeroBadge } from './hero/HeroBadge';
 import { HeroTypography } from './hero/HeroTypography';
 import { HeroFeatureCards } from './hero/HeroFeatureCards';
 import { HeroScrollIndicator } from './hero/HeroScrollIndicator';
@@ -17,7 +15,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
 }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  // Smooth normalized mouse movement (-1 to 1) for 3D parallax
+  // Smooth normalized mouse movement (-1 to 1) for parallax
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY, currentTarget } = e;
     const { width, height, left, top } = currentTarget.getBoundingClientRect();
@@ -52,17 +50,23 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
       onMouseLeave={handleMouseLeave}
       className="relative min-h-screen w-full flex flex-col justify-between items-center pt-24 sm:pt-28 pb-6 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0A0C10] select-none"
     >
-      {/* 1. Real-time 3D Three.js Earth Scene (Sphere + Day/Night Shader + Clouds + Atmosphere + 3D Flight & Airplane) */}
-      <Hero3DScene mouseX={mousePos.x} mouseY={mousePos.y} />
+      {/* 1. High-Performance Image Background */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <img
+          src="/background.png"
+          alt="Hero Background"
+          className="w-full h-full object-cover object-center opacity-70"
+        />
+        {/* Dark Vignette & Edge Blends for Typography Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0C10]/80 via-transparent to-[#0A0C10]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#0A0C10_85%)]" />
+      </div>
 
       {/* 2. Floating Travel Elements (Hot-Air Balloon on Left & Passenger Airliner on Right) */}
       <FloatingTravelElements mouseX={mousePos.x} mouseY={mousePos.y} />
 
       {/* 3. Foreground Content Structure */}
       <div className="w-full flex-1 flex flex-col items-center justify-center relative z-20 space-y-6 sm:space-y-8 my-auto">
-        {/* Floating Glass Pill Badge */}
-        <HeroBadge />
-
         {/* Display Typography & Primary Action */}
         <HeroTypography
           onPlanTrip={handleOpenPlanner}
