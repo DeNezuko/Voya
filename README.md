@@ -114,7 +114,3 @@ The generated production files are placed in the `dist` directory.
 This project can be deployed through Google AI Studio. The AI Studio configuration is documented in `.env.example` and `metadata.json`.
 
 Configure secrets through the hosting provider or AI Studio Secrets panel rather than placing credentials directly in source code.
-
-## License
-
-No license has been specified for this project.
